@@ -1269,3 +1269,89 @@ premier VRAI pilote conciergerie (`démarchage-conciergerie.md`), le
 test QR (jamais testé), v2 notifications en tête, relais IA, VERITIC ·
 Insta Resafix toujours bloqué (les visuels « Le temps, c'est de l'or »
 attendent). Scène Claire toujours en prod : /j/G3K424.
+
+## Le 24/11 — LE TUYAU RESEND SOUDÉ + LA ROUTE CHUTJEGÈRE PRÉPARÉE (point du relais)
+
+LA JOURNÉE EN UNE PIERRE : **le magic link ne meurt plus à la première
+heure chargée** — le domaine joblive.app est vérifié chez Resend et le
+SMTP est soudé à Supabase, preuve complète en prod : lien tiré à la
+machine, reçu, cliqué, `/pro` OUVERT. La cause des mésaventures
+RésaCap (SMTP par défaut plafonné, ~2-4 emails/heure) est éteinte à
+la racine pour la maison.
+
+LA SOUDURE (les gestes) : domaine `joblive.app` chez Resend (eu-west-1,
+chemin de retour `send`, **suivi clics/ouverture OFF** — le lien
+magique ne se réécrit jamais, et la maison horodate le travail, pas
+la lecture des mails) · les DNS chez Hostinger (DKIM TXT
+`resend._domainkey`, CNAME `rsend`/`send` alignés SPF, DMARC
+`p=none` — vérifiés vivants par nslookup) · le SMTP dans Supabase
+(`smtp.resend.com:587`, username littéral **« resend »**, clé API en
+mot de passe, sender **JOBLIVE** `<noreply@joblive.app>`) · **le Site
+URL enfin repointé** `https://joblive.app` (le geste de 30 secondes
+qui dormait depuis le 19/11 — le repli des erreurs n'est plus le
+localhost fantôme).
+
+LES LEÇONS GRAVÉES (voir `docs/JOBLIVE-AUTH.md`, les 6 pièges) :
+l'interface Resend francisée affiche **« SMS » pour TXT** (et « FPS »
+pour SPF) · l'API lit `redirect_to` en **PARAMÈTRE D'URL**, pas dans
+le corps (un lien né sans adresse retombe sur le Site URL) · l'OTP
+meurt en 1 h · **admin@resacap.fr est une boîte Hostinger** (MX
+hostinger) — la central mail Inbound de la mère ne verra JAMAIS un
+magic link · pas de boîte @joblive.app nécessaire (`noreply@` est une
+adresse d'expédition, aucun MX à la racine, voulu ; le jour d'une
+vraie adresse : sur joblive.fr, jamais deux SPF sur un même domaine).
+
+LA ROUTE CHUTJEGÈRE PRÉPARÉE (le premier compte réel Resafix) : la
+garde TESTÉE (`chutjegere@gmail.com` → `autorise: true, connu:
+"resacap"` — la porte s'ouvrira) · le guide **`accompagnement-
+chutjegere.md`** posé à la racine (les 8 gestes : la porte → la carte
+d'identité → les gabarits/Formation → la fiche + mandat Sixt → la
+mission → l'envoi /m → le codage au fil du jour → LE RAPPORT PDF) ·
+le monde PURGÉ du résiduel banc qui avait fui (pro banc+… + mandat
+Villa Oscar + intervention + 2 preuves du storage + auth user ;
+`purge-banc.cjs` reste à la racine pour les futures fuites) — 3 pros
+légitimes demeurent (admin, Claire démo mobile, le mandat TEST).
+
+LA ROUTE (pour la prochaine session) : **ON ATTEND QU'ELLE SE
+CONNECTE** — la direction lance l'installation (15 min,
+téléphone/WhatsApp, le guide en main) ; son compte naîtra à sa
+première connexion validée, et son premier rapport imprimé pour Sixt
+est LA vitrine commerciale. Restent en attente : le premier VRAI
+pilote conciergerie (`démarchage-conciergerie.md`), le test QR
+(jamais testé), la refonte du visage (brique 1 du DOSSIER), v2
+notifications en tête, relais IA, VERITIC · Insta Resafix toujours
+bloqué (les visuels « Le temps, c'est de l'or » attendent ; la vague
+2 « 0 % commission » chez la mère attend aussi). Scène Claire
+toujours en prod : /j/G3K424.
+
+## 01/12 — LA VISION JOBZON gravée : le bassin des interventions (mémo au tiroir stratégie de la mère)
+
+Direction : « les conciergeries ont besoin des entreprises
+artisanales — petits travaux, ménages, jardins, piscines. Les
+prestataires s'inscrivent, voient les propositions de job générées
+par les conciergeries, et y répondent. Domaine déjà acheté :
+JOBZON.FR. On aurait déjà une petite base poussée par les
+conciergeries. » La vision complète vit dans
+Resacap/06-business/jobzon-la-vision.md — l'essentiel pour LA
+ROUTE de cette maison :
+
+- **LA SECTION INTERVENANTS GRANDIRA EN 4 ÉTAPES** : ① le répertoire
+  privé « MES intervenants » (chaque conciergerie pose son écurie :
+  ménage, jardin, piscine, travaux — les missions se lient déjà) ·
+  ② LE BASSIN DE ZONE (les jobs non couverts tombent dans un bassin
+  partagé — les intervenants inscrits voient et répondent) ·
+  ③ jobzon.fr, la porte publique du côté offre (« des missions près
+  de chez vous ») · ④ la marque semée zone par zone, MARTINIQUE
+  D'ABORD (le pilote et le terrain y vivent).
+- **LE PILOTE CONCIERGE RESTE LA PRIORITÉ N°1** — c'est lui qui
+  sème : chaque conciergerie pilote = un pousseur de jobs. La
+  vision n'avance QUE par lui.
+- **LE REMÈDE À LA DÉSINTERMÉDINATION** (le risque de mort) : la
+  valeur vit dans la TRAÇABILITÉ — le propriétaire veut voir le
+  travail (photos par geste, chrono, rapport) → la conciergerie a
+  besoin de l'outil même après avoir rencontré le prestataire.
+- **LE MODÈLE** : la conciergerie paie (déjà le cas), le
+  prestataire gratuit ou quasi (offre Jeune Entreprise — leçon
+  Batikko), JAMAIS de commission sur les missions.
+- **OUVERT** : qui paie la mise en relation un jour · quand jobzon
+  mérite son propre dossier de cadrage.
