@@ -12,18 +12,28 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { appeller } from '@/lib/appels';
-import { Icône, P_JOURNAL, P_CLE, P_LIVRE, P_EQUIPE, P_OEIL_LIVE } from '@/lib/icones';
+import { Icône, P_JOURNAL, P_CLE, P_LIVRE, P_EQUIPE, P_OEIL_LIVE, P_LANCER } from '@/lib/icones';
 
 export function NavPro() {
   const chemin = usePathname();
   const [àRegarder, setÀRegarder] = useState(0);
   const [famille, setFamille] = useState<'conciergerie' | 'prestataire'>('conciergerie');
+  // (01/12) LE BADGE DU BASSIN — les demandes ouvertes de la zone du
+  // prestataire : le poignet vibre quand le bassin reçoit.
+  const [dansLeBassin, setDansLeBassin] = useState(0);
 
   useEffect(() => {
     appeller<{ pro: { famille: 'conciergerie' | 'prestataire' } }>('/api/moi', undefined, 'GET')
       .then((d) => setFamille(d.pro?.famille ?? 'conciergerie'))
       .catch(() => {});
   }, []);
+
+  const chargerBassin = useCallback(() => {
+    appeller<{ visage: string; bassin: unknown[] }>('/api/demandes', undefined, 'GET')
+      .then((d) => { if (d.visage === 'prestataire') setDansLeBassin((d.bassin ?? []).length); })
+      .catch(() => {});
+  }, []);
+  useEffect(() => { chargerBassin(); }, [chargerBassin, chemin]);
 
   const chargerBadge = useCallback(() => {
     appeller<{ missions: { statut: string; vue_le: string | null }[] }>('/api/missions', undefined, 'GET')
@@ -66,6 +76,19 @@ export function NavPro() {
             </Link>
           </>
         )}
+        {/* (01/12) LES DEMANDES DE DEVIS — le bassin des deux côtés :
+            la conciergerie pose et choisit, le prestataire répond. */}
+        <Link href="/pro/demandes" className={onglet('/pro/demandes')}>
+          <span className="relative">
+            <Icône d={P_LANCER} taille={20} />
+            {famille === 'prestataire' && dansLeBassin > 0 && (
+              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-vermillon px-1 text-[9px] font-bold text-white">
+                {dansLeBassin}
+              </span>
+            )}
+          </span>
+          <span className="text-[10px] font-bold">Demandes</span>
+        </Link>
         <Link href="/pro/missions" className={onglet('/pro/missions')}>
           <span className="relative">
             <Icône d={P_EQUIPE} taille={20} />

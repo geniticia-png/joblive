@@ -1472,3 +1472,63 @@ AU MÊME MOMENT — les dessous de la maison :
   connaît maintenant. Reste en confort : le SMTP Supabase pour
   habiller les liens magiques.
 - RAPPEL ÉCHÉANCE : la scène démo /j/G3K424 **expire le 12/12**.
+
+## 01/12 (5ᵉ) — L'ÉTAPE ② EST FAITE : LES DEMANDES DE DEVIS — la conversation d'avant la mission
+
+Direction : « il faut qu'on puisse donner aux prestataires la
+possibilité d'avoir des demandes de devis, faire des devis et
+répondre ». LA BOUCLE ENTIÈRE vit désormais : la conciergerie POSE
+une demande (métier × ville) → le BASSIN la montre aux prestataires
+publiés de la zone → ils RÉPONDENT (message + montant + délai,
+amendable, jamais doublé) → la conciergerie CHOISIT → LE TIERS NAÎT
+DE L'ANNUAIRE (relié au compte : tiers.compte_pro_id, migration 015)
+et LA MISSION NAÎT PORTEUSE DU DEVIS (prix = montant, conditions =
+message + délai, jeton /m vivant) → le pipeline existant fait le
+reste. Le paiement reste entre eux — montant en TEXTE LIBRE comme
+missions.prix, la maison ne chiffre pas (jamais de commission).
+
+LES PIÈCES :
+- **MIGRATION 015** : demandes (pro_id conciergerie, mandat
+  optionnel, metier clé CATÉGORIES, ville, titre, description,
+  prevue_le, statut ouverte/choisie/annulee, fermee_le, vue_le) ·
+  devis (demande_id, prestataire_id, message, montant, delai, statut
+  propose/accepte/ecarte, choisi_le, UNIQUE(demande, prestataire)) ·
+  tiers.compte_pro_id → pros (LE LIEN « pioché dans l'annuaire »).
+  RLS vérifiée sur les deux tables.
+- **src/lib/courriel.ts** — LA VOIX DE LA MAISON : noreply@joblive.app
+  par Resend (fetch direct, non-bloquant), trois lettres habillées
+  (la robe en HTML inline) : demande-dans-la-zone (aux ≤50
+  prestataires matchés), devis-reçu (conciergerie), devis-choisi
+  (avec le lien /m/{jeton}).
+- **/api/demandes** — DEUX VISAGES par famille (GET : conciergerie =
+  ses demandes + devis avec enseigne/slug ↗ ; prestataire = LE BASSIN
+  de sa zone — villes × métiers de SA vitrine publiée — + ses devis).
+  POST : creer (lettre aux matchés), repondre (upsert de SON devis,
+  garde : vitrine publiée + demande dans SA zone), choisir (LES TROIS
+  NAISSANCES d'un geste : tiers relié, mission porteuse, statuts),
+  annuler, voir. LA GARDE DU FILTRE prouvée au banc.
+- **/pro/demandes** — l'écran unique rendu par famille (conciergerie :
+  poser en pastilles métier/ville/mandat, comparer les devis,
+  « Choisir ce devis — la mission naît » avec la carte MISSION NÉE →
+  /pro/missions ; prestataire : le bassin en cartes, « Répondre avec
+  un devis », mes devis ● proposé / ✓ accepté). NAV : 5ᵉ onglet
+  « Demandes » (chrono) pour les deux familles, badge vermillon du
+  bassin côté prestataire.
+
+BANC (tout vert, de bout en bout) : demande créée prévenus:1 · le
+bassin la montre au bon prestataire (et pas hors zone) · devis posé
+puis AMENDÉ (amendé=false→true, jamais doublé) · CHOISIR → mission
+d1c79d8c porteuse (prix « 40 € », conditions « Devis amendé.\n\n
+Délai : vendredi matin », jeton G9L9J8X3, /m vivant 200) · tiers né
+RELIÉ (compte_pro_id) · demande choisie/fermée · LES TROIS LETTRES
+PARTIES (preuve Resend API) · purge des données et du compte banc.
+LEÇON : un select pros(...) DEUX FOIS dans la même requête Supabase
+fait échouer l'embedding silencieusement — la demande paraissait
+« plus ouverte ». Un embedding, une fois.
+
+AU PASSAGE : le compte pro de contact@joblive.app est né (conciergerie
+— la boîte maison sert de main de banc/direction ; auth déjà créé par
+la direction, pro né au premier geste).
+
+LA SUITE (étape ③/④ de la vision) : les photos SUR la demande ·
+l'expiration automatique · la vue publique du bassin — jobzon.fr.
