@@ -188,6 +188,14 @@ export default function PageConciergerie() {
           <Link href="/connexion" className="mt-6 block rounded-full bg-vermillon py-4 font-titre text-base font-semibold text-white shadow-haute transition hover:opacity-92">
             Commencer maintenant
           </Link>
+          {/* (01/12) LA BOUCLE DE L'ANNUAIRE — l'argument démarchage :
+              les intervenants attendent déjà dans la zone. */}
+          <p className="mt-4 text-sm leading-relaxed text-graphite">
+            Vous cherchez vos intervenants — ménage, jardin, piscine ?{' '}
+            <Link href="/annuaire" className="font-semibold text-vert underline underline-offset-2">
+              l&apos;annuaire les liste déjà
+            </Link>.
+          </p>
           <p className="horodatage mt-4 text-[10px] tracking-wide text-graphite">JOBLIVE — LE TRAVAIL VU EN DIRECT · JOBLIVE.APP · LA FAMILLE BIENDISPO</p>
         </div>
       </section>

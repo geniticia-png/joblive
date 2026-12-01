@@ -1377,3 +1377,60 @@ FORME MINIMALE : inscription prestataire ouverte (email + métier(s)
 + villes) · vitrine gratuite (métier, villes, photos,
 présentation, contact) · annuaire public /annuaire par ville et
 service.
+
+## 01/12 (3ᵉ) — L'ÉTAPE ① DU CHEMIN INVERSÉ EST FAITE : la maison s'ouvre aux prestataires (l'annuaire, la vitrine, la porte)
+
+LE CHANTIER (bancé de bout en bout, poussé ce jour) :
+- **MIGRATION 014** : pros gagne `famille` ('conciergerie' par
+  défaut — les 3 comptes vivants le sont restés, VÉRIFIÉ — |
+  'prestataire'), `villes text[]` (LA VILLE plutôt que le rayon,
+  gravé), `presentation`, `telephone`, `slug` unique,
+  `vitrine_photos text[]`, `vitrine_publique` (règle n°1 : rien ne
+  vit sans le geste du prestataire), `vitrine_le`, index partiel
+  annuaire. RLS re-criée (true). Photos vitrine au bucket preuves
+  sous `vitrine/<pro_id>/<uuid>.<ext>` — public par design.
+- **LA PORTE /inscription** (SANS garde — la recette était gravée
+  dans /api/acces) : email + métiers en pastilles (les CATÉGORIES
+  canoniques, moins mission/incident) + villes à la virgule. Le
+  brouillon survit au voyage du lien magique (localStorage) ; au
+  retour, **/api/prestataire/naissance** fait naître le pros
+  PRESTATAIRE (avant le repli générique de proDeLaRequête) —
+  JAMAIS de rétrogradation : une conciergerie VIVANTE (des mandats)
+  refuse, une vide se revendique. /api/moi dit la famille (la nav
+  s'adapte : le prestataire voit « Ma vitrine », point le œil live).
+- **MA VITRINE /pro/vitrine** : enseigne, métiers, villes,
+  présentation, téléphone, photos (≤ 8, réduites 1600px), et LE
+  GESTE : « Mettre ma vitrine en ligne » pose le slug (suffixe court
+  si cousin) ; « Retirer de l'annuaire » la fait dormir sans rien
+  perdre. Garde serveur : la vitrine n'ouvre qu'aux prestataires.
+- **L'ANNUAIRE PUBLIC /annuaire** : les vitrines publiques,
+  filtrables par VILLE et MÉTIER (pastilles — que du présent, jamais
+  du vide), cartes (photo/monogramme, métiers, villes, présentation
+  clampée), état vide qui SÈME (« posez la vôtre, gratuite »).
+- **LA VITRINE PUBLIQUE /prestataire/[slug]** : header vert-nuit,
+  métiers icônés, LE TRAVAIL VU (galerie), CONTACT DIRECT (tel:),
+  le pied relie la boucle → /conciergerie — et /conciergerie relie
+  → /annuaire (« l'annuaire les liste déjà ») : l'argument
+  démarchage est né.
+
+BANC (tout vert) : pages 200 (/, /inscription, /annuaire,
+/conciergerie) · LA GARDE CONCIERGERIE INTACTE (email inconnu →
+autorise:false raison famille) · naissance via lien magique forgé
+(admin generate_link + hashed_token + /auth/v1/verify — le patron
+des bancs sans boîte mail) → {ok, né:true} · publication →
+slug banc-menage-du-diamant · /annuaire liste la vitrine (nom,
+villes, métiers) · /prestataire/{slug} 200 · filtres ville 200 ·
+les 3 conciergeries restées conciergeries · PURGE du banc (delete
+user → cascade) — l'annuaire repart vierge pour les vrais.
+LEÇON : le port 3023 était pris par un vieux serveur périmé (404
+sur les pages neuves) — tuer, raser .next, relancer (la leçon du
+CSS nu, générale).
+
+LA SUITE (étape ②, gravée dans la vision) : LE BASSIN DE ZONE —
+les jobs non couverts tombent dans un bassin, les prestataires
+in inscrits voient et répondent ; la conciergerie PIOCHE dans
+l'annuaire ; puis jobzon.fr, la porte publique semée zone par
+zone (Martinique d'abord). ET LE PONT INSTAGRAM : le visuel
+« Votre vitrine gratuite » + les DM aux 2-3 abonnés prestataires
+— les premiers vrais inscrits se recrutent par la porte déjà
+ouverte.

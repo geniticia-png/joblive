@@ -11,6 +11,10 @@ export interface Pro {
   email: string;
   metiers: string[];
   enseigne: string | null;
+  /** (01/12) conciergerie | prestataire — la porte d'entrée décide,
+   *  jamais le compte lui-même : /inscription naît prestataire,
+   *  /connexion (pont RésaCap) naît conciergerie. */
+  famille: 'conciergerie' | 'prestataire';
 }
 
 /** Le pro authentifié d'une requête API (bearer → getUser → pros), ou null. */
@@ -25,19 +29,19 @@ export async function proDeLaRequête(req: Request): Promise<Pro | null> {
     const service = await import('./supabase').then(m => m.getSupabaseService());
     const { data: pro } = await service
       .from('pros')
-      .select('id, nom, email, metiers, enseigne')
+      .select('id, nom, email, metiers, enseigne, famille')
       .eq('id', userData.user.id)
       .maybeSingle();
     if (pro) return pro as Pro;
-    // Première venue : le pro naît à sa première connexion validée.
-    // Le nom restera son préfixe d'email jusqu'à la carte « Comment
-    // vous appelez-vous ? » (leçon du jeu de rôle 19/11 : l'identité
-    // ne souffre pas l'anonymat, des deux côtés du journal).
+    // Première venue : le pro naît à sa première connexion validée —
+    // en CONCIERGERIE par défaut (le compte générique de /connexion ;
+    // la porte /inscription passe par /api/prestataire/naissance qui
+    // pose la famille AVANT ce repli).
     const email = userData.user.email ?? '';
     const { data: né } = await service
       .from('pros')
       .insert({ id: userData.user.id, email, nom: email.split('@')[0] })
-      .select('id, nom, email, metiers, enseigne')
+      .select('id, nom, email, metiers, enseigne, famille')
       .single();
     return (né as Pro) ?? null;
   } catch {
