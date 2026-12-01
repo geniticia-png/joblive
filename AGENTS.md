@@ -1355,3 +1355,25 @@ ROUTE de cette maison :
   Batikko), JAMAIS de commission sur les missions.
 - **OUVERT** : qui paie la mise en relation un jour · quand jobzon
   mérite son propre dossier de cadrage.
+
+### 01/12 (2ᵉ) — LA PIERRE DE VOÛTE : le chemin inversé + la double envie
+
+Direction : « les intervenants ACCEPTENT d'utiliser les services de
+communication de Joblive pour RASSURER les donneurs d'ordres » —
+deux gravures pour la route (mémo complet : jobzon-la-vision.md à
+la mère) :
+1. **LE CHEMIN INVERSÉ** : ouvrir l'inscription aux PRESTATAIRES
+   D'ABORD (2-3 suivent déjà Biendispo Instagram — la terre chaude
+   est côté offre). L'annuaire alimenté devient l'argument du
+   démarchage conciergeries. Raffinements : pont Instagram
+   immédiat · annuaire PUBLIC dès le départ (page par ville =
+   aimant SEO + preuve) · LA VILLE plutôt que le rayon km · la
+   conciergerie PIOCHERA dans l'annuaire pour ses intervenants.
+2. **LA DOUBLE ENVIE** (remède définitif à la désintermédiation) :
+   la traçabilité est la CARTE DE VISITE de l'intervenant — il se
+   protège, rassure, revend. Les deux côtés veulent l'outil.
+
+FORME MINIMALE : inscription prestataire ouverte (email + métier(s)
++ villes) · vitrine gratuite (métier, villes, photos,
+présentation, contact) · annuaire public /annuaire par ville et
+service.
