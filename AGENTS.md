@@ -1434,3 +1434,41 @@ zone (Martinique d'abord). ET LE PONT INSTAGRAM : le visuel
 « Votre vitrine gratuite » + les DM aux 2-3 abonnés prestataires
 — les premiers vrais inscrits se recrutent par la porte déjà
 ouverte.
+
+## 01/12 (4ᵉ) — LA MAISON SE MONTRE : pages Facebook et Instagram nées, LA PREMIÈRE PUBLICATION est en ligne
+
+LES PAGES (direction, ce jour) : Facebook (catégories Logiciel +
+Service aux entreprises — jamais « conciergerie », on est l'outil
+des pros) et Instagram. LES HABITS : la couverture FB « Bannière
+Joblive — avant-après certifié » (les cartes avant/après, les
+tampons horodatés, le point live — redimensionnée 1640×624, déposée
+au répertoire PUBLICATIONS) ; la tuile profil = JOBLIVE_app_icon_
+1024.png (le monogramme JoB, telle quelle — la même que l'app, les
+coins transparents passent le rond). LE LIEN BIO INSTAGRAM :
+joblive.app/inscription — la conquête sème l'annuaire d'abord (les
+conciergeries auront leur tour quand l'annuaire aura des visages).
+
+LA PREMIÈRE PUBLICATION : « Votre vitrine, gratuite ! » — le pont
+Instagram de la vision JOBZON (photoréalisme : la pro du ménage,
+son téléphone qui montre SA vitrine JoB, le badge vermillon « LES
+CONCIERGERIES VOUS CHERCHENT », joblive.app/inscription). QA verte
+(textes exacts, écran net, mains correctes, ZÉRO azur, la touche
+vermillon à sa place) ; correction 1080×1350 ; originale + correction
+déposées au répertoire PUBLICATIONS (le rituel des maisons s'installe
+ici). La légende parle aux prestataires — marteau : « Posez la vôtre
+en deux minutes ». RESTE LE GESTE DIRECTION : les DM aux 2-3 abonnés
+prestataires de Biendispo Instagram (la terre chaude).
+
+AU MÊME MOMENT — les dessous de la maison :
+- **CREDENTIALS-ADMIN.md** posé à la racine (gitigné, vérifié —
+  jamais dans le dépôt) : les portes, les comptes, les gestes d'admin.
+- **LES QUATRE BOÎTES** joblive.app (noreply / admin / contact /
+  prestataire — mots de passe dans le fichier, rôles gravés).
+- **RESEND déjà câblé** (domaine vérifié le 24/11, EMAIL_FROM
+  noreply@joblive.app déjà posé — banc d'envoi vert : la maison
+  écrit de chez elle, reçu dans contact@).
+- **LE COMPTE admin@joblive.app EST NÉ** (par lien magique forgé,
+  conciergerie) — la main locale de la direction ; la garde le
+  connaît maintenant. Reste en confort : le SMTP Supabase pour
+  habiller les liens magiques.
+- RAPPEL ÉCHÉANCE : la scène démo /j/G3K424 **expire le 12/12**.
