@@ -1532,3 +1532,29 @@ la direction, pro né au premier geste).
 
 LA SUITE (étape ③/④ de la vision) : les photos SUR la demande ·
 l'expiration automatique · la vue publique du bassin — jobzon.fr.
+
+## Le 2/12 — LA CONQUÊTE PREND L'AFFICHE ② : « Inscrivez-vous, on vous réclame. » le jardinier (direction : « un jardinier européen qui taille les haies »)
+
+DEUXIÈME PUBLICATION DE CONQUÊTE (la première : « Votre vitrine,
+gratuite ! » la pro du ménage, 01/12) — cette fois LE JARDINIER, le
+second terrain de la vision Jobzon (« les petits travaux et les
+ménages, les jardins, les piscines »). PHOTORÉALISME. LA SCÈNE : le
+jardinier européen, casquette et tablier, taille une haie manicurée
+au taille-haie dans le jardin d'une belle villa — pendant que dans
+sa poche le téléphone EMPILE « NOUVELLE DEMANDE DE DEVIS · JARDINAGE »
+: les demandes tombent pendant qu'il travaille. LE MÉCANISME DE LA
+MAISON (la lettre de la zone, la fonctionnalité étape ②) DANS LA
+PHOTO. Titre « Inscrivez-vous, on vous réclame. », badge vermillon
+« LES CONCIERGERIES VOUS CHERCHENT » (LA SIGNATURE DE LA SÉRIE —
+même badge que ①), pastille vert nuit « joblive.app/inscription »
+(le lien bio — la conquête sème l'annuaire). Robe : verts profonds
+#0D2E2C, pierre #F4F5F3, CIEL PERLE (jamais de bleu azur vif — un
+jardin a un ciel, il est resté ton pierre), vermillon #D9381E EN
+UNE SEULE TOUCHE (le badge). QA MACHINE VERTE : titre au mot près,
+notifications lisibles, mains gantées naturelles, logo intact,
+aucune date. Légende aux prestataires, marteau « Les conciergeries
+vous cherchent. », #Joblive #Prestataires #Jardinage #ZéroCommission.
+RITUEL TENU : 1122×1402 → 1080×1350 (redimensionnement seul),
+original + correction déposés au répertoire PUBLICATIONS. Le prompt
+vit au chat du 2/12. LA SÉRIE PEUT GRANDIR : ménage ✓ · jardin ✓ ·
+petits travaux · piscine — un métier, une affiche, le même badge.
