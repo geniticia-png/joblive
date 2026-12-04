@@ -39,18 +39,19 @@ export default function Connexion() {
     setErreur(null);
     setAttente(true);
     try {
-      // (23/11) LA GARDE D'ACCÈS — pour l'instant, la maison est
-      // réservée aux clients RésaCap (les comptes vivants passent
-      // toujours). La garde parle AVANT le lien magique : jamais de
-      // lien mort dans une boîte inconnue.
+      // (23/11) LA GARDE D'ACCÈS — la maison est réservée à la famille
+      // (04/12 : RésaCap ET les hébergeurs Biendispo reconnus par le
+      // pont compte ; les comptes vivants passent toujours). La garde
+      // parle AVANT le lien magique : jamais de lien mort dans une
+      // boîte inconnue.
       const g = await (await fetch('/api/acces', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ email: email.trim() }),
       })).json();
       if (!g?.autorise) {
         setErreur(g?.raison === 'indisponible'
-          ? 'La porte vérifie votre compte RésaCap — réessayez dans un instant.'
-          : 'JOBLIVE est en accès réservé aux clients de la famille RésaCap (pendant le pilote). Rejoignez la famille sur resacap.fr.');
+          ? 'La porte vérifie vos comptes de la famille — réessayez dans un instant.'
+          : 'JOBLIVE est en accès réservé à la famille (clients RésaCap, hôtes et conciergeries Biendispo — pendant le pilote). Rejoignez la famille sur resacap.fr ou biendispo.fr.');
         return;
       }
       const { error } = await getSupabase().auth.signInWithOtp({
@@ -96,7 +97,7 @@ export default function Connexion() {
             <form onSubmit={envoyer}>
               <h1 className="font-titre text-xl font-bold text-vert">Entrer dans la maison</h1>
               <p className="mt-1.5 text-sm text-graphite">Votre email, un lien, aucun mot de passe.</p>
-              <p className="mt-1 text-xs font-semibold text-vermillon">Accès réservé aux clients RésaCap pendant le pilote.</p>
+              <p className="mt-1 text-xs font-semibold text-vermillon">Accès réservé à la famille — RésaCap · Biendispo (pendant le pilote).</p>
               <label className="mt-5 block text-sm font-bold text-vert" htmlFor="email">
                 Email professionnel
               </label>

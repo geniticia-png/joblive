@@ -1,5 +1,23 @@
 # JOBLIVE — le journal de la maison
 
+## Le 4/12 — LA GARDE S’OUVRE À LA FAMILLE ÉLARGIE (direction : « fais le nécessaire, ouvre la garde »)
+
+La libération de Biendispo (02/12) avait laissé la garde d’accès
+(23/11, « réserver Joblive à RésaCap ») fermée aux hébergeurs de
+la sœur qui ne passent plus par la mère. La porte connaît maintenant
+TROIS voies : ① les comptes vivants (toujours), ② les emails connus
+de la mère (pont-bien unites), ③ **les hébergeurs que Biendispo
+reconnaît** (le nouveau pont compte de la sœur — /api/pont-compte,
+scellé HMAC SECRET_PARTENAIRES sur pont-compte:reconnaitre:{email},
+dose sobre : ok/hebergeur/conciergerie/nb_annonces ; un voyageur
+reçoit 404). BIENDISPO_URL (défaut https://www.biendispo.fr) à poser
+dans l’env au déploiement. 404 de la sœur = refus franc ; réseau =
+503 indisponible (fail-closed). LA PORTE PARLÉE (/connexion) dit
+« la famille — RésaCap · Biendispo » et propose les deux domaines.
+Banc scripts/banc-garde-biendispo.mjs chez la sœur : **7/7** (lecture
+seule — la conciergerie Azur, inconnue de la mère, entre par la voie
+③ ; la porte parle toujours aux inconnus).
+
 ## Le 23/11 (soir) — LE POINT DU RELAIS : la maison a changé de visage (fin de session, tout est mémorisé)
 
 LA JOURNÉE EN SIX ENTRÉES CI-DESSOUS — l'arc complet : la pierre
