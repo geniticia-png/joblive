@@ -1,5 +1,20 @@
 # JOBLIVE — le journal de la maison
 
+## Le 4/12 (2ᵉ) — LE PONT PRO : LA SŒUR BIENDISPO INVITE LA MAISON AU DOSSIER
+
+La fusion douce (direction : « continue l’intégration ») : l’atelier
+Biendispo montre L’ÉTAT du journal dans son onglet PROPRIÉTAIRE —
+naît **/api/pont-pro** (scellé HMAC `pont-pro:connaitre:{email}`,
+réponse sobre {ok, pro, famille, nb_mandats} — ni enseigne, ni
+téléphone). Pas de compte chez nous = ok/pro:false : l’état « porte à
+ouvrir », pas une erreur — la carte sœur invite alors le lien magique.
+**/connexion?email=…** PRÉREMPLIT la case (lu post-montage — jamais
+de mismatch d’hydratation) : le voyage depuis la carte arrive déjà
+rempli. Banc sœur : **5/5** (sceau forgé 400 · Azur pro:false ·
+fontainetelga@yahoo.fr connu des deux rives · ?email= toléré ·
+régression garde : connu « biendispo »). À déployer ENSEMBLE avec la
+carte sœur pour qu’elle sorte de l’état « muet ».
+
 ## Le 4/12 — LA GARDE S’OUVRE À LA FAMILLE ÉLARGIE (direction : « fais le nécessaire, ouvre la garde »)
 
 La libération de Biendispo (02/12) avait laissé la garde d’accès

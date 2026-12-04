@@ -7,6 +7,9 @@ import { getSupabase } from '@/lib/supabase';
 
 // LA CONNEXION PAR MAGIC LINK — le prestataire tape son email, la
 // boîte fait le reste. Pas de mot de passe à retenir sur le terrain.
+// (04/12) ?email= préremplit la case : la sœur Biendispo envoie ses
+// hébergeurs droit à leur lien magique (la fusion douce). Lu après
+// montage — jamais de mismatch d'hydratation.
 export default function Connexion() {
   const router = useRouter();
   const [email, setEmail] = useState('');
@@ -33,6 +36,14 @@ export default function Connexion() {
     });
     return () => écoute.subscription.unsubscribe();
   }, [router]);
+
+  // (04/12) Le préremplissage de la sœur : ?email=... arrive de la
+  // carte Joblive du dossier atelier Biendispo — le voyage part déjà
+  // rempli.
+  useEffect(() => {
+    const pré = new URLSearchParams(window.location.search).get('email') ?? '';
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pré)) setEmail((actuel) => actuel || pré);
+  }, []);
 
   async function envoyer(e: React.FormEvent) {
     e.preventDefault();
