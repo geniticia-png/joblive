@@ -90,7 +90,7 @@ export async function GET(req: Request) {
 
   const [{ data: mandats }, { data: interventions }, { data: missionsFaites }, { data: publiéesToutes }, { data: missionsToutes }, { data: réactions }] = await Promise.all([
     sb.from('mandats')
-      .select('id, client_nom, client_id, lieu, client_tel, statut, debut, fin, cree_le, categories_diffusees, chrono_visible, unit_resacap, saison_visible, commission_pct, frais_fixes, revenus_visible, clients(type), codes(id, code, expire_le, revoque_le, vu_le)')
+      .select('id, client_nom, client_id, lieu, client_tel, statut, debut, fin, cree_le, categories_diffusees, chrono_visible, unit_resacap, saison_visible, commission_pct, frais_fixes, revenus_visible, bien_biendispo, livret_proprietaire_visible, livret_proprietaire_rubriques, livret_intervenant_visible, livret_intervenant_rubriques, clients(type), codes(id, code, expire_le, revoque_le, vu_le)')
       .eq('pro_id', pro.id)
       .order('cree_le', { ascending: false }),
     sb.from('interventions')

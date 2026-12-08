@@ -6,6 +6,8 @@ import { Sceau, BadgeDirect } from '@/lib/sceau';
 import { labelCatégorie } from '@/lib/format';
 import { SaisonBien, RevenusBien } from './saison';
 import type { Saison, Revenus } from './saison';
+import { LivretCarte } from '@/components/livret-carte';
+import type { BienBiendispoSnap, LivretBiendispo } from '@/lib/livret-biendispo';
 
 export type { Saison, Revenus };
 
@@ -20,7 +22,16 @@ export type Entrée = {
   libellé?: string;   // la mission porte son titre (l'aval, étape ④)
   enCours?: boolean;  // la mission vivante se montre EN COURS
 };
-export type Données = { client: string; lieu: string; fin: string | null; par: string | null; entrées: Entrée[]; saison?: Saison | null; revenus?: Revenus | null };
+export type Données = {
+  client: string;
+  lieu: string;
+  fin: string | null;
+  par: string | null;
+  entrées: Entrée[];
+  saison?: Saison | null;
+  revenus?: Revenus | null;
+  livret?: { bien: BienBiendispoSnap; livret: LivretBiendispo } | null;
+};
 
 function urlPhoto(chemin: string): string {
   // (22/11, pont des incidents) Les photos d'incident vivent chez la
@@ -92,6 +103,14 @@ export function Timeline({ code, données }: { code: string; données: Données 
             propriétaire veut d'abord savoir où en est son bien. */}
         {données.saison && <SaisonBien saison={données.saison} />}
         {données.revenus && <RevenusBien revenus={données.revenus} />}
+        {données.livret && (
+          <LivretCarte
+            titre="Livret d'accueil voyageurs"
+            bienTitre={données.livret.bien.titre}
+            sousTitre="Préparé par votre conciergerie sur BienDispo"
+            livret={données.livret.livret}
+          />
+        )}
         {jours.length === 0 && (
           <div className="carte-preuve mt-6 p-8 text-center">
             <Sceau taille={72} />

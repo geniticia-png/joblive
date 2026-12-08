@@ -1,5 +1,39 @@
 # JOBLIVE — le journal de la maison
 
+## Le 8/12 — LE LIVRET D'ACCUEIL BIENDISPO : DOSE PAR CIBLE ET PAR RUBRIQUE (direction)
+
+Miroir côté Joblive du livret d'accueil digital Biendispo — la sœur aînée
+reste la source de vérité unique, la conciergerie lie son mandat et règle
+**la dose** par cible et par rubrique :
+- **MIGRATION 016** (appliquée + `NOTIFY pgrst, 'reload schema'`, RLS zéro
+  policy) : `pros.email_biendispo text` (repli automatique sur `pros.email`)
+  + `mandats.bien_biendispo jsonb` (`{id, titre, ville}`, miroir
+  `unit_resacap`) + `livret_proprietaire_visible/_rubriques` +
+  `livret_intervenant_visible/_rubriques` (opt-in fermé par défaut).
+- **LE PONT & L'API PRO** : `src/lib/pont-biendispo.ts` (HMAC
+  `SECRET_PARTENAIRES` sur `BIENDISPO_URL/api/pont-livret`, timeout 5 s,
+  muet par conception) · `src/lib/livret-biendispo.ts` (types + filtrage
+  6 rubriques) · `src/app/api/pro/biendispo/route.ts` (`email`, `biens`,
+  `lier`, `regler-livret`).
+- **LES 4 ÉCRANS** (`src/components/livret-carte.tsx` en robe vert forêt) :
+  1. `/pro/mandats` (`bloc-biendispo.tsx`) : liaison du bien Biendispo +
+     deux panneaux de dose indépendants (Journal propriétaire `/j` et
+     Intervenants `/m`) avec 6 pastilles de rubriques (rubriques coupées
+     côté Biendispo grisées/verrouillées).
+  2. `/pro/mandat/[id]` (`api/pro/fil` + `client.tsx`) : carte dépliable du
+     livret partagé directement dans le dossier pro.
+  3. `/j/[code]` : carte « Livret d'accueil voyageurs » re-filtrée côté
+     serveur par `livret_proprietaire_rubriques` ∩ Biendispo.
+  4. `/m/[jeton]` (`src/lib/livret-intervenant.ts`, SSR + `api/mission-jeton`) :
+     **GARDE SERVEUR STRICTE** — livret strictement `null` tant que
+     `mission.accepte_le` n'est pas posé ; ouvert aussitôt après
+     acceptation, re-filtré par `livret_intervenant_rubriques` ∩ Biendispo.
+- **VÉRIFIÉ EN RÉEL** : `tsc --noEmit` 0 + `next build` 37/37 vert · banc
+  croisé Biendispo `scripts/banc-livret-joblive.mjs` **14/14 VERT** (garde
+  avant acceptation, sous-filtrages `/j` et `/m`, kill-switch instantané
+  côté Biendispo) · contrôle visuel `/j/` et `/m/`. À déployer ensemble
+  avec Biendispo (vérifier `BIENDISPO_URL` + `SECRET_PARTENAIRES` en prod).
+
 ## Le 4/12 (2ᵉ) — LE PONT PRO : LA SŒUR BIENDISPO INVITE LA MAISON AU DOSSIER
 
 La fusion douce (direction : « continue l’intégration ») : l’atelier

@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { proDeLaRequête } from '@/lib/auth';
 import { getSupabaseService } from '@/lib/supabase';
 import { saisonResacap, periodeResacap } from '@/lib/pont-resacap';
+import { livretBiendispo } from '@/lib/pont-biendispo';
+import { livretContientDonnees, type BienBiendispoSnap, type LivretBiendispo } from '@/lib/livret-biendispo';
 
 // ═══════════════════════════════════════════════════════════════════
 // LE DOSSIER (23/11, JOBLIVE-DOSSIER.md chez la mère) — la charge du
@@ -18,7 +20,7 @@ export async function GET(req: Request) {
   const sb = getSupabaseService();
 
   const { data: mandat } = await sb.from('mandats')
-    .select('id, client_nom, lieu, statut, debut, fin, unit_resacap, saison_visible, commission_pct, frais_fixes, revenus_visible, pros(email_resacap), codes(id, code, expire_le, revoque_le, vu_le)')
+    .select('id, client_nom, lieu, statut, debut, fin, unit_resacap, saison_visible, commission_pct, frais_fixes, revenus_visible, bien_biendispo, livret_proprietaire_visible, livret_intervenant_visible, pros(email, email_resacap, email_biendispo), codes(id, code, expire_le, revoque_le, vu_le)')
     .eq('id', id).eq('pro_id', pro.id).maybeSingle();
   if (!mandat) return NextResponse.json({ erreur: 'inconnu' }, { status: 404 });
 
@@ -113,6 +115,24 @@ export async function GET(req: Request) {
     } catch { /* muet par conception — le dossier vit sans le pont */ }
   }
 
+  // ── LIVRET D'ACCUEIL BIENDISPO (08/12) — le pro voit le livret partagé
+  // directement dans son dossier sans changer d'application.
+  let livret: { bien: BienBiendispoSnap; partage_actif: boolean; livret: LivretBiendispo | null } | null = null;
+  const bienBiendispo = (mandat as any).bien_biendispo as BienBiendispoSnap | null;
+  const emailBiendispo = ((mandat.pros as any)?.email_biendispo || (mandat.pros as any)?.email || '').trim();
+  if (bienBiendispo?.id && emailBiendispo) {
+    try {
+      const r = await livretBiendispo(emailBiendispo, bienBiendispo.id);
+      if (r?.ok) {
+        livret = {
+          bien: r.bien ?? bienBiendispo,
+          partage_actif: Boolean(r.partage_actif),
+          livret: r.livret && livretContientDonnees(r.livret) ? r.livret : null,
+        };
+      }
+    } catch { /* muet par conception */ }
+  }
+
   // Le mandat rendu (pros retiré du nested).
   const { pros: _pros, ...mandatRendu } = mandat as any;
 
@@ -123,6 +143,7 @@ export async function GET(req: Request) {
     intervenants: Array.from(intervenants.values()),
     chiffres,
     séjours,
+    livret,
   });
 }
 

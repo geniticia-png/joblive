@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { getSupabase } from '@/lib/supabase';
 import { appeller } from '@/lib/appels';
 import { labelCatégorie, heure } from '@/lib/format';
+import { LivretCarte } from '@/components/livret-carte';
+import type { BienBiendispoSnap, LivretBiendispo } from '@/lib/livret-biendispo';
 
 // ═══════════════════════════════════════════════════════════════════
 // LE DOSSIER, côté vivant — le menu horizontal MISSION · INTERVENANT
@@ -52,6 +54,8 @@ type Dossier = {
   // séjours confirmés du bien, via le pont saison (la colonne
   // vertébrale : arrivées et départs structurent la production).
   séjours?: { debut: string; fin: string; canal: string | null }[];
+  // (08/12) Le livret d'accueil du bien Biendispo lié à ce dossier.
+  livret?: { bien: BienBiendispoSnap; partage_actif: boolean; livret: LivretBiendispo | null } | null;
 };
 
 const ONGLETS = [
@@ -257,6 +261,16 @@ export default function DossierClient({ id }: { id: string }) {
           <p className="py-10 text-center text-sm text-graphite">Chargement du dossier…</p>
         ) : (
           <>
+            {/* ══ LIVRET D'ACCUEIL BIENDISPO (08/12) ══ */}
+            {d.livret?.partage_actif && d.livret.livret && (
+              <LivretCarte
+                titre="Livret d'accueil Biendispo"
+                bienTitre={d.livret.bien.titre}
+                sousTitre={d.livret.bien.ville ?? undefined}
+                livret={d.livret.livret}
+              />
+            )}
+
             {/* ══ MISSION — LE FIL UNIFIÉ ══ */}
             {onglet === 'mission' && (
               <>

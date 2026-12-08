@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
+import { LivretCarte } from '@/components/livret-carte';
+import type { BienBiendispoSnap, LivretBiendispo } from '@/lib/livret-biendispo';
 
 // L'ÉCRAN DE MARIE — le tier voit SA mission : le titre, le lieu, ses
 // éléments à cocher, ses photos. Il ne voit JAMAIS les drapeaux ●○ :
@@ -18,6 +20,7 @@ export type MissionLégère = {
   mandats: { client_nom: string; lieu: string } | null;
   mission_elements: Élément[];
   mission_preuves: Preuve[];
+  livret?: { bien: BienBiendispoSnap; livret: LivretBiendispo } | null;
 };
 
 const URL_PHOTO = (chemin: string) =>
@@ -160,6 +163,18 @@ export function MissionDuTier({ jeton, mission: m0 }: { jeton: string; mission: 
               MISSION ACCEPTÉE ✓{' '}
               {new Date(mission.accepte_le!).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
             </p>
+
+            {/* INFOS PRATIQUES DU LOGEMENT (08/12) — ouvertes uniquement
+                après acceptation de la mission, selon la dose choisie. */}
+            {mission.livret && (
+              <LivretCarte
+                titre="Infos pratiques du logement"
+                bienTitre={mission.livret.bien.titre}
+                sousTitre="Partagé par la conciergerie pour cette mission"
+                livret={mission.livret.livret}
+                ouvertParDefaut
+              />
+            )}
 
             {/* LES ÉLÉMENTS — de grosses cases, une main, du soleil */}
         {([['Mes gestes', générales], ['Les consignes du lieu', particulières]] as const).map(([titre, liste]) =>

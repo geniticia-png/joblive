@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseService } from '@/lib/supabase';
+import { chargerLivretIntervenant } from '@/lib/livret-intervenant';
 
 // ═══════════════════════════════════════════════════════════════════
 // LA MISSION DE MARIE (19/11 nuit, étape ③-bis) — l'écran du tier,
@@ -13,7 +14,7 @@ import { getSupabaseService } from '@/lib/supabase';
 async function missionDuJeton(jeton: string) {
   const sb = getSupabaseService();
   const { data } = await sb.from('missions')
-    .select('id, titre, statut, prevue_le, fermee_le, prix, conditions, accepte_le, tiers(nom), mandats(client_nom, lieu), mission_elements(id, libelle, genre, fait, commentaire, ordre), mission_preuves(id, chemin, horodatage, element_id)')
+    .select('id, titre, statut, prevue_le, fermee_le, prix, conditions, accepte_le, tiers(nom), mandats(client_nom, lieu, bien_biendispo, livret_intervenant_visible, livret_intervenant_rubriques, pros(email, email_biendispo)), mission_elements(id, libelle, genre, fait, commentaire, ordre), mission_preuves(id, chemin, horodatage, element_id)')
     .eq('jeton', jeton.toUpperCase().replace(/[^A-Z0-9]/g, ''))
     .maybeSingle();
   return data ?? null;
@@ -23,7 +24,20 @@ export async function GET(_req: Request, { params }: { params: { jeton: string }
   const mission = await missionDuJeton(params.jeton);
   if (!mission) return NextResponse.json({ erreur: 'inconnu' }, { status: 404 });
   const vivante = mission.statut === 'a_faire' || mission.statut === 'en_cours';
-  return NextResponse.json({ mission: { ...mission, vivante } });
+  const mandatBrut = Array.isArray(mission.mandats) ? mission.mandats[0] : mission.mandats;
+  // GARDE SERVEUR STRICTE : jamais renvoyé avant accepte_le ni sur mission close.
+  const livret = vivante
+    ? await chargerLivretIntervenant(mission.accepte_le, mandatBrut as any)
+    : null;
+  const missionPropre = {
+    ...mission,
+    mandats: mandatBrut
+      ? { client_nom: (mandatBrut as any).client_nom, lieu: (mandatBrut as any).lieu }
+      : null,
+    livret,
+    vivante,
+  };
+  return NextResponse.json({ mission: missionPropre });
 }
 
 export async function POST(req: Request, { params }: { params: { jeton: string } }) {

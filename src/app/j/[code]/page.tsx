@@ -1,6 +1,15 @@
 import { getSupabaseService } from '@/lib/supabase';
 import { saisonResacap, periodeResacap, incidentsResacap } from '@/lib/pont-resacap';
 import type { Incident } from '@/lib/pont-resacap';
+import { livretBiendispo } from '@/lib/pont-biendispo';
+import {
+  TOUTES_RUBRIQUES_LIVRET,
+  filtrerLivretParRubriques,
+  livretContientDonnees,
+  type BienBiendispoSnap,
+  type LivretBiendispo,
+  type RubriqueLivret,
+} from '@/lib/livret-biendispo';
 import { Timeline, EntréeMorte } from './vue';
 import type { Entrée, Saison, Revenus } from './vue';
 
@@ -14,12 +23,21 @@ export const dynamic = 'force-dynamic';
 
 export default async function Page({ params }: { params: { code: string } }) {
   const nu = params.code.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  let données: { client: string; lieu: string; fin: string | null; par: string | null; entrées: Entrée[]; saison: Saison | null; revenus: Revenus | null } | null = null;
+  let données: {
+    client: string;
+    lieu: string;
+    fin: string | null;
+    par: string | null;
+    entrées: Entrée[];
+    saison: Saison | null;
+    revenus: Revenus | null;
+    livret: { bien: BienBiendispoSnap; livret: LivretBiendispo } | null;
+  } | null = null;
 
   try {
     const sb = getSupabaseService();
     const { data: accès } = await sb.from('codes')
-      .select('id, mandat_id, expire_le, revoque_le, mandats(id, client_nom, lieu, statut, fin, categories_diffusees, chrono_visible, unit_resacap, saison_visible, commission_pct, frais_fixes, revenus_visible, pro_id, pros(nom, enseigne, email_resacap))')
+      .select('id, mandat_id, expire_le, revoque_le, mandats(id, client_nom, lieu, statut, fin, categories_diffusees, chrono_visible, unit_resacap, saison_visible, commission_pct, frais_fixes, revenus_visible, bien_biendispo, livret_proprietaire_visible, livret_proprietaire_rubriques, pro_id, pros(nom, enseigne, email, email_resacap, email_biendispo))')
       .eq('code', nu)
       .maybeSingle();
 
@@ -194,6 +212,34 @@ export default async function Page({ params }: { params: { code: string } }) {
         } catch { /* muet par conception */ }
       }
 
+      // ── LIVRET D'ACCUEIL BIENDISPO (08/12) — dose propriétaire :
+      // la conciergerie a lié un bien Biendispo ET ouvert la dose
+      // propriétaire. Re-filtré côté serveur par rubriques choisies
+      // (intersection stricte avec ce que Biendispo autorise).
+      let livretProprio: { bien: BienBiendispoSnap; livret: LivretBiendispo } | null = null;
+      const bienBiendispo = mandat.bien_biendispo as BienBiendispoSnap | null;
+      const emailBiendispo = ((mandat.pros as any)?.email_biendispo || (mandat.pros as any)?.email || '').trim();
+      if (bienBiendispo?.id && mandat.livret_proprietaire_visible && emailBiendispo) {
+        const rubriquesCible: RubriqueLivret[] = Array.isArray(mandat.livret_proprietaire_rubriques)
+          ? (mandat.livret_proprietaire_rubriques as RubriqueLivret[])
+          : TOUTES_RUBRIQUES_LIVRET;
+        if (rubriquesCible.length > 0) {
+          try {
+            const r = await livretBiendispo(emailBiendispo, bienBiendispo.id);
+            if (r?.ok && r.partage_actif && r.livret) {
+              const autorisees = new Set<RubriqueLivret>(r.rubriques_autorisees ?? []);
+              const effectives = rubriquesCible.filter((k) => autorisees.has(k));
+              if (effectives.length > 0) {
+                const filtre = filtrerLivretParRubriques(r.livret, effectives, true);
+                if (livretContientDonnees(filtre)) {
+                  livretProprio = { bien: r.bien ?? bienBiendispo, livret: filtre };
+                }
+              }
+            }
+          } catch { /* muet par conception */ }
+        }
+      }
+
       données = {
         client: mandat.client_nom,
         lieu: mandat.lieu ?? '',
@@ -205,6 +251,7 @@ export default async function Page({ params }: { params: { code: string } }) {
         entrées: [...entrées, ...entréesIncidents, ...entréesMissions],
         saison,
         revenus,
+        livret: livretProprio,
       };
     }
   } catch {

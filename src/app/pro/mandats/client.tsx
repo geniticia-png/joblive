@@ -9,6 +9,12 @@ import { getSupabase } from '@/lib/supabase';
 import { appeller } from '@/lib/appels';
 import { CATÉGORIES, heure } from '@/lib/format';
 import { Icône, P_CLE } from '@/lib/icones';
+import { BlocBiendispo } from './bloc-biendispo';
+import type {
+  BienBiendispoAnnuaire,
+  BienBiendispoSnap,
+  RubriqueLivret,
+} from '@/lib/livret-biendispo';
 
 // LES MANDATS — le lien vivant pro ↔ client. Chaque mandat porte :
 // ses codes d'accès (mortels : révocables, expirant à la fin), et LA
@@ -28,6 +34,11 @@ type Mandat = {
   categories_diffusees: string[] | null; chrono_visible: boolean;
   unit_resacap: UnitéResacap | null; saison_visible: boolean;
   commission_pct: number | null; frais_fixes: FraisFixe[] | null; revenus_visible: boolean;
+  bien_biendispo: BienBiendispoSnap | null;
+  livret_proprietaire_visible: boolean;
+  livret_proprietaire_rubriques: RubriqueLivret[] | null;
+  livret_intervenant_visible: boolean;
+  livret_intervenant_rubriques: RubriqueLivret[] | null;
   codes: Code[];
 };
 
@@ -69,6 +80,9 @@ export function MandatsClient() {
   const [unitesEnVent, setUnitesEnVent] = useState(false);
   const [recherche, setRecherche] = useState('');
   const [changerEmail, setChangerEmail] = useState(false);
+  // LE BIEN BIENDISPO (08/12) — livret d'accueil partagé par cible et rubrique.
+  const [emailBiendispo, setEmailBiendispo] = useState<string | null>(null);
+  const [biensBiendispoCache, setBiensBiendispoCache] = useState<BienBiendispoAnnuaire[] | null>(null);
 
   const charger = useCallback(async () => {
     try {
@@ -86,10 +100,12 @@ export function MandatsClient() {
 
   useEffect(() => { charger(); }, [charger]);
 
-  // l'annuaire RésaCap du pro (posé une fois)
+  // l'annuaire RésaCap + Biendispo du pro (posé une fois)
   useEffect(() => {
     appeller<{ email_resacap: string | null }>('/api/pro/resacap', undefined, 'GET')
       .then((d) => setEmailResacap(d.email_resacap)).catch(() => {});
+    appeller<{ email_biendispo: string | null }>('/api/pro/biendispo', undefined, 'GET')
+      .then((d) => setEmailBiendispo(d.email_biendispo)).catch(() => {});
   }, []);
 
   async function chargerUnites() {
@@ -582,6 +598,18 @@ export function MandatsClient() {
               )}
             </div>
 
+            {/* LE BIEN BIENDISPO — livret d'accueil paramétrable (08/12) */}
+            <BlocBiendispo
+              mandat={m}
+              emailInitial={emailBiendispo}
+              biensCache={biensBiendispoCache}
+              onBiensCharges={(biens, email) => {
+                setBiensBiendispoCache(biens);
+                setEmailBiendispo(email);
+              }}
+              onChange={charger}
+            />
+
             {/* LA DOSE */}
             <button onClick={() => setDoseOuverte(doseOuverte === m.id ? null : m.id)} className="mt-3 w-full py-2 text-sm font-bold text-vert transition hover:text-vermillon">
               {doseOuverte === m.id ? 'fermer la transparence ▲' : 'régler la transparence ▼'}
@@ -705,7 +733,7 @@ export function MandatsClient() {
             })}
           </section>
         )}
-      </div>
+      </div>
     </main>
   );
 }
