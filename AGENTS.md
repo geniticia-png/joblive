@@ -1,5 +1,54 @@
 # JOBLIVE — le journal de la maison
 
+## Le 10/12 — LA CONQUÊTE PREND L'AFFICHE ③ : « Inscrivez-vous, on vous réclame. » le nettoyeur de piscine (direction : « il nous faut une publication à faire pour joblive, appel à inscription comme les deux précédentes, on invite le nettoyeur de piscine à s'inscrire par exemple »)
+
+TROISIÈME PUBLICATION DE CONQUÊTE (① « Votre vitrine, gratuite ! » la
+pro du ménage, 01/12 · ② « Inscrivez-vous, on vous réclame. » le
+jardinier, 2/12) — le troisième terrain de la vision Jobzon (« les
+petits travaux et les ménages, les jardins, les piscines »).
+PUBLIÉE le 10/12 (direction : « tout est publié »). PHOTORÉALISME. LA
+SCÈNE : la piscine d'une belle villa, jardins verts, ciel perle. LE
+NETTOYEUR DE PISCINE (polo et casquette vert forêt, mains gantées)
+pousse sa perche télescopique — l'épuisette ramasse des feuilles —
+pendant que dans la poche de poitrine le téléphone EMPILE « NOUVELLE
+DEMANDE DE DEVIS · PISCINE » : LE MÉCANISME DE LA MAISON DANS LA
+PHOTO, comme ②. Titre « Inscrivez-vous, on vous réclame. », badge
+vermillon « LES CONCIERGERIES VOUS CHERCHENT » (LA SIGNATURE DE LA
+SÉRIE — même badge que ① et ②), pastille vert forêt «
+joblive.app/inscription » (le lien bio).
+- **LE PIÈGE DU NUMÉRO, TENU — L'EAU** : une piscine veut du bleu ;
+  l'azur vif est la couleur de Biendispo (l'affiche ① fut contrôlée «
+  ZÉRO azur »). L'eau fut demandée VERT ÉMERAUDE PÂLE aux reflets des
+  feuillages ; le matériel gris et vert (le taille-haie de ② était
+  orange, accepté par l'œil). MESURÉ : 0 % d'azur, 0 % de bleu vif ; le
+  vermillon 4,4 % et NULLE PART ailleurs que le badge (② : 4,7 % jusque
+  en bas). Robe : verts profonds #0D2E2C, vert forêt #123F3D, pierre
+  #F4F5F3.
+- **LA RÉPARTITION DES RÔLES TENUE** (celle des sœurs) : la direction
+  a généré chez ChatGPT (`logo-job.png` joint) ; la session a écrit le
+  prompt, la légende et le correctif (tiroir
+  `PUBLICATION-A-FAIRE/appel-a-inscription.md`, à la racine du projet,
+  hors git — le tiroir naît ici), recadré et vérifié.
+- **RITUEL TENU** : 1122×1402 → 1080×1350 (redimensionnement seul) ;
+  original + correction déposés au répertoire PUBLICATIONS (« Le
+  nettoyeur de piscine.png » — le fichier livré portait « Inscrivez-
+  vous, on vous réclame ! », le titre de ② : c'est la scène qui nomme
+  le dépôt).
+- **QA MACHINE VERTE** : le monogramme JoB fidèle (l'œil vermillon) ;
+  le titre au mot près ; le badge exact ; les deux notifications
+  lisibles (la même taille que celles de ②) ; les deux mains gantées
+  naturelles ; aucune date. UN POINT FUT DIT À L'ŒIL : l'IA a ajouté
+  le mot « Joblive » à côté du monogramme sur la carte du logo (la
+  marque à côté de son monogramme, comme l'en-tête du site ; la carte
+  de ② ne portait que le monogramme) — aucune correction demandée.
+- **LA LÉGENDE** aux pros de la piscine, marteau « Les conciergeries
+  vous cherchent. » (celui de ②), #Joblive #Prestataires #Piscine
+  #ZéroCommission. LA SÉRIE PEUT GRANDIR : ménage ✓ · jardin ✓ ·
+  piscine ✓ · petits travaux — un métier, une affiche, le même badge.
+- **AU PASSAGE** : le même jour, la règle « Pas de réservation, pas de
+  cotisation » entrait en photo dans les quatre sœurs (leurs journaux
+  du 10/12).
+
 ## Le 8/12 — LE LIVRET D'ACCUEIL BIENDISPO : DOSE PAR CIBLE ET PAR RUBRIQUE (direction)
 
 Miroir côté Joblive du livret d'accueil digital Biendispo — la sœur aînée
